@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Notes | Notes Hub</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/download.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-book-open" style="margin-right: 10px;"></i> Notes Hub
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="upload.html" class="sidebar-link"><i class="fas fa-upload"></i> Upload Notes</a>
+        <a href="download.html" class="sidebar-link active"><i class="fas fa-download"></i> Download Notes</a>
+        <a href="mynotes.html" class="sidebar-link"><i class="fas fa-folder"></i> My Notes</a>
+        <a href="favourites.html" class="sidebar-link"><i class="fas fa-heart"></i> Favorites</a>
+        <a href="account.html" class="sidebar-link"><i class="fas fa-user-circle"></i> My Account</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <i class="fas fa-bars hamburger" id="sidebar-toggle"></i>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary" onclick="UI.toggleTheme()" style="padding: 0.4rem 0.8rem;"><i class="fas fa-moon"></i></button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Explore Notes</h1>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+          <div class="search-bar" style="flex: 2; min-width: 200px;">
+            <i class="fas fa-search" style="left: 10px; top: 12px;"></i>
+            <input type="text" id="search-input" placeholder="Search by title or tags..." style="width: 100%;">
+          </div>
+          <div class="input-group">
+            <input type="text" id="filter-subject" class="input-field" placeholder="Subject (e.g. CS101)">
+          </div>
+          <div class="input-group">
+            <input type="text" id="filter-class" class="input-field" placeholder="Class">
+          </div>
+          <div class="input-group">
+            <select id="sort-select" class="input-field">
+              <option value="latest">Latest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="downloads">Most Downloaded</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Notes Grid -->
+        <div class="notes-grid" id="notes-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/download.js"></script>
+</body>
+</html>

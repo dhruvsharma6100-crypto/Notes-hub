@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Notes | Notes Hub</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-book-open" style="margin-right: 10px;"></i> Notes Hub
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="upload.html" class="sidebar-link active"><i class="fas fa-upload"></i> Upload Notes</a>
+        <a href="download.html" class="sidebar-link"><i class="fas fa-download"></i> Download Notes</a>
+        <a href="mynotes.html" class="sidebar-link"><i class="fas fa-folder"></i> My Notes</a>
+        <a href="favourites.html" class="sidebar-link"><i class="fas fa-heart"></i> Favorites</a>
+        <a href="account.html" class="sidebar-link"><i class="fas fa-user-circle"></i> My Account</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <i class="fas fa-bars hamburger" id="sidebar-toggle"></i>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary" onclick="UI.toggleTheme()" style="padding: 0.4rem 0.8rem;"><i class="fas fa-moon"></i></button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">Upload a New Note</h1>
+        </div>
+
+        <div class="card upload-container">
+          
+          <!-- Drag & Drop Zone -->
+          <div>
+            <input type="file" id="file-input" accept=".pdf,.doc,.docx" style="display: none;">
+            <div class="drop-zone" id="drop-zone">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h3>Drag & Drop your file here</h3>
+              <p>or click to browse files</p>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">(Allowed: PDF, DOC, DOCX. Max: 50MB)</p>
+            </div>
+
+            <!-- File Info Display -->
+            <div class="file-info" id="file-info">
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <i class="fas fa-file-alt" style="font-size: 2rem; color: var(--primary-blue);"></i>
+                <div>
+                  <div id="file-name" style="font-weight: bold;"></div>
+                  <div id="file-size" style="font-size: 0.9rem; color: var(--text-muted);"></div>
+                  <div id="file-type" style="font-size: 0.9rem; color: var(--text-muted);"></div>
+                </div>
+              </div>
+
+              <!-- Upload Progress -->
+              <div class="progress-container" id="progress-container">
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Metadata Form -->
+          <div>
+            <form id="upload-form">
+              <div class="input-group">
+                <label>Title</label>
+                <input type="text" id="title" class="input-field" placeholder="E.g., Intro to Machine Learning" required>
+              </div>
+              <div class="input-group">
+                <label>Description</label>
+                <textarea id="description" class="input-field" rows="3" placeholder="Brief description of the notes..." required></textarea>
+              </div>
+              <div class="flex" style="gap: 1rem;">
+                <div class="input-group" style="flex: 1;">
+                  <label>Subject</label>
+                  <input type="text" id="subject" class="input-field" placeholder="E.g., Computer Science" required>
+                </div>
+                <div class="input-group" style="flex: 1;">
+                  <label>Class/Course Code</label>
+                  <input type="text" id="class" class="input-field" placeholder="E.g., CS101" required>
+                </div>
+              </div>
+              <div class="flex" style="gap: 1rem;">
+                <div class="input-group" style="flex: 1;">
+                  <label>Semester (Optional)</label>
+                  <input type="text" id="semester" class="input-field" placeholder="E.g., Fall 2023">
+                </div>
+                <div class="input-group" style="flex: 1;">
+                  <label>Tags (Comma separated)</label>
+                  <input type="text" id="tags" class="input-field" placeholder="AI, neural networks, exams">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fas fa-upload"></i> Upload Note</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>

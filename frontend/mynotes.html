@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes | Notes Hub</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/mynotes.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-book-open" style="margin-right: 10px;"></i> Notes Hub
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="upload.html" class="sidebar-link"><i class="fas fa-upload"></i> Upload Notes</a>
+        <a href="download.html" class="sidebar-link"><i class="fas fa-download"></i> Download Notes</a>
+        <a href="mynotes.html" class="sidebar-link active"><i class="fas fa-folder"></i> My Notes</a>
+        <a href="favourites.html" class="sidebar-link"><i class="fas fa-heart"></i> Favorites</a>
+        <a href="account.html" class="sidebar-link"><i class="fas fa-user-circle"></i> My Account</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <i class="fas fa-bars hamburger" id="sidebar-toggle"></i>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary" onclick="UI.toggleTheme()" style="padding: 0.4rem 0.8rem;"><i class="fas fa-moon"></i></button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <h1 class="page-title">My Notes</h1>
+        </div>
+
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-target="tab-uploads">Uploaded Notes</button>
+          <button class="tab-btn" data-target="tab-downloads">Download History</button>
+        </div>
+
+        <!-- Uploads Tab -->
+        <div id="tab-uploads" class="tab-content active">
+          <div class="list-view" id="uploads-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Downloads Tab -->
+        <div id="tab-downloads" class="tab-content">
+          <div class="list-view" id="downloads-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/mynotes.js"></script>
+</body>
+</html>

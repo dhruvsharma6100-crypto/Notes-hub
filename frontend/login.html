@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Notes Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 2rem; }
+    .auth-card { width: 100%; max-width: 400px; padding: 2rem; }
+    .auth-card h2 { text-align: center; color: var(--primary-blue); margin-bottom: 1.5rem; }
+    .auth-links { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; }
+    .auth-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="card auth-card glass-panel">
+      <h2>Welcome Back</h2>
+      <form id="login-form">
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="email" class="input-field" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="password" class="input-field" required>
+        </div>
+        
+        <div class="auth-options">
+          <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="remember-me"> Remember Me
+          </label>
+          <a href="#" id="forgot-pwd" style="color: var(--text-muted);">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+      <div class="auth-links">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" class="loader-overlay">
+    <div class="card" style="width: 90%; max-width: 400px;">
+      <h3 style="margin-bottom: 1rem;">Reset Password</h3>
+      <div class="input-group">
+        <label>Enter your email address</label>
+        <input type="email" id="reset-email" class="input-field">
+      </div>
+      <div class="flex justify-between mt-1">
+        <button class="btn btn-secondary" onclick="document.getElementById('forgot-modal').classList.remove('active')">Cancel</button>
+        <button class="btn btn-primary" id="btn-send-reset">Send Link</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/main.js"></script>
+  <script type="module">
+    import { auth, signInWithEmailAndPassword, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from './js/firebase-init.js';
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const rememberMe = document.getElementById('remember-me').checked;
+
+      UI.showLoader();
+      try {
+        // Set persistence
+        await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+        
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        // Note: For testing purposes you might want to comment out this check
+        // if (!user.emailVerified) {
+        //    UI.showToast('Please verify your email before logging in.', 'warning');
+        //    UI.hideLoader();
+        //    return;
+        // }
+
+        UI.showToast('Login successful!', 'success');
+        
+        // Save token to localStorage for initial API requests if needed
+        const token = await user.getIdToken();
+        localStorage.setItem('notes-hub-token', token);
+
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+      } catch (error) {
+        UI.showToast(error.message, 'error');
+      } finally {
+        UI.hideLoader();
+      }
+    });
+
+    // Forgot Password Logic
+    document.getElementById('forgot-pwd').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('forgot-modal').classList.add('active');
+    });
+
+    document.getElementById('btn-send-reset').addEventListener('click', async () => {
+      const email = document.getElementById('reset-email').value;
+      if(!email) return UI.showToast('Please enter an email', 'error');
+
+      UI.showLoader();
+      try {
+        await sendPasswordResetEmail(auth, email);
+        UI.showToast('Password reset link sent!', 'success');
+        document.getElementById('forgot-modal').classList.remove('active');
+      } catch (error) {
+        UI.showToast(error.message, 'error');
+      } finally {
+        UI.hideLoader();
+      }
+    });
+  </script>
+</body>
+</html>

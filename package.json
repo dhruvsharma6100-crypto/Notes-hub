@@ -1,0 +1,29 @@
+{
+  "name": "notes-hub",
+  "version": "1.0.0",
+  "description": "One Place for Every Student's Notes",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.1075.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.0",
+    "firebase-admin": "^14.1.0",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.2.0",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "overrides": {
+    "uuid": "$uuid"
+  }
+}

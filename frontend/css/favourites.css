@@ -1,0 +1,3 @@
+.favorite-active {
+  color: var(--danger-color) !important;
+}

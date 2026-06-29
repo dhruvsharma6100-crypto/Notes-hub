@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Hub | One Place for Every Student's Notes</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global & Specific CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fas fa-book-open"></i> Notes Hub</div>
+    <div class="nav-links">
+      <button class="btn btn-secondary" onclick="UI.toggleTheme()"><i class="fas fa-moon"></i> Theme</button>
+      <a href="login.html" class="btn btn-secondary">Login</a>
+      <a href="signup.html" class="btn btn-primary">Create Account</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <h1>Welcome to Notes Hub</h1>
+      <h2>One Place for Every Student's Notes</h2>
+      <p>Notes Hub helps students upload, organize, search, and download study materials from anywhere, securely in the cloud.</p>
+      <div class="hero-btns">
+        <a href="signup.html" class="btn btn-primary">Create Account</a>
+        <a href="login.html" class="btn btn-secondary">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features container">
+    <h2 class="section-title">Features</h2>
+    <div class="features-grid">
+      <div class="card feature-card">
+        <i class="fas fa-upload feature-icon"></i>
+        <h3>Upload Notes</h3>
+        <p>Easily share your study materials in PDF, DOC, or DOCX formats.</p>
+      </div>
+      <div class="card feature-card">
+        <i class="fas fa-download feature-icon"></i>
+        <h3>Download Notes</h3>
+        <p>Get access to a vast library of notes shared by peers.</p>
+      </div>
+      <div class="card feature-card">
+        <i class="fas fa-search feature-icon"></i>
+        <h3>Search Notes</h3>
+        <p>Find exactly what you need by subject, class, or keywords.</p>
+      </div>
+      <div class="card feature-card">
+        <i class="fas fa-heart feature-icon"></i>
+        <h3>Favorites</h3>
+        <p>Save notes for offline viewing or quick access later.</p>
+      </div>
+      <div class="card feature-card">
+        <i class="fas fa-cloud feature-icon"></i>
+        <h3>Secure Cloud Storage</h3>
+        <p>Powered by Amazon S3 for reliable, secure, and fast storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section class="statistics">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-number" id="stat-users">0+</div>
+        <div>Total Users</div>
+      </div>
+      <div>
+        <div class="stat-number" id="stat-notes">0+</div>
+        <div>Total Notes</div>
+      </div>
+      <div>
+        <div class="stat-number" id="stat-downloads">0+</div>
+        <div>Downloads</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials container">
+    <h2 class="section-title">What Students Say</h2>
+    <div class="testimonials-grid">
+      <div class="card testimonial-card">
+        <p>"Notes Hub saved me during finals week. I found all the notes I missed when I was sick!"</p>
+        <div class="testimonial-author">- Sarah J., College Sophomore</div>
+      </div>
+      <div class="card testimonial-card">
+        <p>"The UI is so clean and it's incredibly easy to upload my study guides. Love the dark mode!"</p>
+        <div class="testimonial-author">- Mark T., High School Senior</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">Is Notes Hub free to use? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes, creating an account and downloading notes is completely free.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">What file formats are supported? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">We currently support PDF, DOC, and DOCX files up to 50MB.</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Notes Hub</h3>
+          <p>Your ultimate study companion.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Notes Hub. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // FAQ Toggle Logic
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentElement;
+        item.classList.toggle('active');
+        const icon = question.querySelector('i');
+        icon.classList.toggle('fa-chevron-down');
+        icon.classList.toggle('fa-chevron-up');
+      });
+    });
+
+    // Mock API call to update statistics
+    setTimeout(() => {
+      document.getElementById('stat-users').innerText = '5,000+';
+      document.getElementById('stat-notes').innerText = '12,500+';
+      document.getElementById('stat-downloads').innerText = '45,000+';
+    }, 800);
+  </script>
+</body>
+</html>

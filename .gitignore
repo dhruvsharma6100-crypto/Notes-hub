@@ -1,0 +1,9 @@
+node_modules/
+.env
+.DS_Store
+*.log
+coverage/
+
+# Firebase Service Account Credentials (DO NOT COMMIT)
+backend/config/firebase-service-account*.json
+firebase-service-account*.json

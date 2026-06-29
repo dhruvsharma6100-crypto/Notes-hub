@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Notes Hub</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-book-open" style="margin-right: 10px;"></i> Notes Hub
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="upload.html" class="sidebar-link"><i class="fas fa-upload"></i> Upload Notes</a>
+        <a href="download.html" class="sidebar-link"><i class="fas fa-download"></i> Download Notes</a>
+        <a href="mynotes.html" class="sidebar-link"><i class="fas fa-folder"></i> My Notes</a>
+        <a href="favourites.html" class="sidebar-link"><i class="fas fa-heart"></i> Favorites</a>
+        <a href="account.html" class="sidebar-link"><i class="fas fa-user-circle"></i> My Account</a>
+      </nav>
+      <div style="padding: 1rem;">
+        <a href="#" id="btn-logout" class="sidebar-link" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <i class="fas fa-bars hamburger" id="sidebar-toggle"></i>
+          <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search notes...">
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-secondary" onclick="UI.toggleTheme()" style="padding: 0.4rem 0.8rem;"><i class="fas fa-moon"></i></button>
+          <div class="topbar-icon">
+            <i class="fas fa-bell"></i>
+          </div>
+          <div class="user-profile">
+            <div class="avatar">...</div>
+            <span class="user-name">Loading...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+        <div class="page-header">
+          <h1 class="page-title" id="page-title">Dashboard Overview</h1>
+        </div>
+
+        <div class="widgets-grid">
+          <div class="card widget">
+            <div class="widget-icon"><i class="fas fa-file-upload"></i></div>
+            <div class="widget-info">
+              <h3>My Uploads</h3>
+              <p id="stat-uploads">--</p>
+            </div>
+          </div>
+          <div class="card widget">
+            <div class="widget-icon"><i class="fas fa-file-download"></i></div>
+            <div class="widget-info">
+              <h3>My Downloads</h3>
+              <p id="stat-downloads">--</p>
+            </div>
+          </div>
+          <div class="card widget">
+            <div class="widget-icon"><i class="fas fa-star"></i></div>
+            <div class="widget-info">
+              <h3>Favorites</h3>
+              <p id="stat-favorites">--</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="recent-activity">
+          <h3>Recent Activity</h3>
+          <div id="recent-activity-list">
+            <p style="color: var(--text-muted); text-align: center; padding: 2rem;">No recent activity found.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
