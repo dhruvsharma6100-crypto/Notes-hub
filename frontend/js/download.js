@@ -4,19 +4,36 @@ class DownloadController {
   constructor() {
     this.notes = [];
     this.filteredNotes = [];
+    this.favorites = [];
     this.init();
   }
 
   init() {
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (!user) {
         window.location.href = 'login.html';
       } else {
         this.setupSidebar();
+        await this.fetchFavorites();
         this.fetchNotes();
         this.setupFilters();
       }
     });
+  }
+
+  async fetchFavorites() {
+    try {
+      const token = localStorage.getItem('notes-hub-token');
+      const res = await fetch('/api/users/profile', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (data.success && data.data.favorites) {
+        this.favorites = data.data.favorites;
+      }
+    } catch (e) {
+      console.log('Error fetching favorites');
+    }
   }
 
   setupSidebar() {
@@ -113,6 +130,10 @@ class DownloadController {
 
       const tagsHtml = note.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
 
+      const isFav = this.favorites.includes(note.id);
+      const heartIcon = isFav ? 'fas fa-heart' : 'far fa-heart';
+      const favClass = isFav ? 'favorite-active' : '';
+
       const card = document.createElement('div');
       card.className = 'card note-card';
       card.innerHTML = `
@@ -136,8 +157,8 @@ class DownloadController {
           <button class="btn btn-secondary action-download" data-id="${note.id}">
             <i class="fas fa-cloud-download-alt"></i> Download
           </button>
-          <button class="btn btn-secondary action-favorite" style="flex: 0.3;" title="Add to Favorites" data-id="${note.id}">
-            <i class="far fa-heart"></i>
+          <button class="btn btn-secondary action-favorite ${favClass}" style="flex: 0.3;" title="${isFav ? 'Remove from Favorites' : 'Add to Favorites'}" data-id="${note.id}">
+            <i class="${heartIcon}"></i>
           </button>
         </div>
       `;
@@ -218,7 +239,27 @@ class DownloadController {
       
       if (data.success) {
         UI.showToast(data.message, 'success');
-        // We could also dynamically update the heart icon color here if we wanted
+        
+        // Update local state
+        if (data.isFavorite) {
+          this.favorites.push(noteId);
+        } else {
+          this.favorites = this.favorites.filter(id => id !== noteId);
+        }
+        
+        // Dynamically update the heart icon color without full re-render
+        const btn = document.querySelector(`.action-favorite[data-id="${noteId}"]`);
+        if (btn) {
+          if (data.isFavorite) {
+            btn.classList.add('favorite-active');
+            btn.title = "Remove from Favorites";
+            btn.innerHTML = '<i class="fas fa-heart"></i>';
+          } else {
+            btn.classList.remove('favorite-active');
+            btn.title = "Add to Favorites";
+            btn.innerHTML = '<i class="far fa-heart"></i>';
+          }
+        }
       } else {
         UI.showToast(data.message, 'error');
       }

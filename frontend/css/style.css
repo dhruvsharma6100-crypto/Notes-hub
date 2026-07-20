@@ -150,6 +150,15 @@ ul {
   background-color: var(--primary-blue-light);
 }
 
+.favorite-active {
+  color: var(--danger-color) !important;
+  border-color: var(--danger-color) !important;
+}
+
+.favorite-active:hover {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
 .input-group {
   margin-bottom: 1rem;
 }
